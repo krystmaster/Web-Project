@@ -5,7 +5,9 @@ $points = [18, 24, 12, 30, 27, 9, 21, 15];
 $points[] = 24;
 echo "<p>";
 echo "Celkový počet žáků: ";
+echo "<b>";
 echo (count($points));
+echo "</b>";
 echo "</p>";
 
 
@@ -25,22 +27,39 @@ echo " bodů";
 echo "</b>";
 echo "</p>";
 
-echo "<br>";
-
 echo "<h2>B-Seznam výsledků</h2>";
-
-echo "<ul>";
+echo "<ol>";
 foreach ($points as $point) {
-    echo "<li>$point</li>";
+    echo "<li>";
+  echo $point;
+  echo " bodů";
+echo "</li>";
 };
-echo "</ul>";
+echo "</ol>";
+
+echo "<h2>C-Součet a průměr</h2>";
 $sum = 0;
 foreach ($points as $point) {
     $sum += $point;
 }
-$sum = $sum / count($points);
+echo "<p>";
+echo "Celkový součet bodů: ";
+echo "<b>";
 echo $sum;
-echo "<br>";
+echo "</b>";
+echo "</p>";
+
+$sum = $sum / count($points);
+echo "<p>";
+echo "Průměrný počet bodů: ";
+echo "<b>";
+echo $sum;
+echo "</b>";
+echo "</p>";
+
+echo "<h2>D-Úspěšnost žáků</h2>";
+
+
 
 $splnilo = 0;
 $nesplnilo = 0;
@@ -52,10 +71,23 @@ foreach ($points as $point) {
         $nesplnilo++;
     }
 }
+echo "<p>";
+echo "Test splnilo (≥ 15 bodů): ";
+echo "<b>";
 echo $splnilo;
-echo "<br>";
+echo " žáků";
+echo "</b>";
+echo "</p>";
+
+echo "<p>";
+echo "Test splnilo (< 15 bodů): ";
+echo "<b>";
 echo $nesplnilo;
-echo "<br>";
+echo " žáků";
+echo "</b>";
+echo "</p>";
+echo "<h2>E-Výborní a maximum</h2>";
+
 $tiDobry = 0;
 foreach ($points as $point) {
     if ($point >= 25) {
@@ -64,7 +96,22 @@ foreach ($points as $point) {
 }
 $max = 0;
 foreach ($points as $point) {
-    if ($max > $point) {
+    if ($max < $point) {
         $max = $point;
     }
 }
+echo "<p>";
+echo "Počet výborných žáků (≥ 25 bodů): ";
+echo "<b>";
+echo $tiDobry;
+echo "</b>";
+echo "</p>";
+
+echo "<p>";
+echo "Nejvyšší dosažený počet bodů: ";
+echo "<b>";
+echo $max;
+echo " bodů";
+echo "</b>";
+echo "</p>";
+
